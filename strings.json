@@ -1,0 +1,47 @@
+{
+	"en": {
+		"OCT_SECTION": "Tram access",
+		"OCT_OK": "OK",
+		"OCT_MODE_NONE": "None",
+		"OCT_MODE_NORMAL": "Non-electrified",
+		"OCT_MODE_ELECTRIC": "Electrified",
+		"OCT_DONE_BUILT": "Tram tracks built.",
+		"OCT_DONE_ELECTRIFIED": "Tram tracks electrified.",
+		"OCT_DONE_UNELECTRIFIED": "Catenaries removed.",
+		"OCT_DONE_REMOVED": "Tram tracks removed.",
+		"OCT_REFUSED_BUILD": "Tram tracks cannot be built or changed. %s",
+		"OCT_REFUSED_REMOVE": "Tram tracks could not be removed. %s",
+		"OCT_GUARD_ELECTRIC": "Electrify all tram tracks in this industry",
+		"OCT_GUARD_NORMAL": "Remove all catenaries in this industry"
+	},
+	"ja": {
+		"OCT_SECTION": "トラム乗り入れ",
+		"OCT_OK": "OK",
+		"OCT_MODE_NONE": "なし",
+		"OCT_MODE_NORMAL": "非電化",
+		"OCT_MODE_ELECTRIC": "電化",
+		"OCT_DONE_BUILT": "トラム線路を敷設しました。",
+		"OCT_DONE_ELECTRIFIED": "トラム線路を電化しました。",
+		"OCT_DONE_UNELECTRIFIED": "トラム線路を非電化にしました。",
+		"OCT_DONE_REMOVED": "トラム線路を撤去しました。",
+		"OCT_REFUSED_BUILD": "トラム線路を敷設・変更できません。%s",
+		"OCT_REFUSED_REMOVE": "トラム線路を撤去できませんでした。%s",
+		"OCT_GUARD_ELECTRIC": "この産業のトラム線路をすべて電化",
+		"OCT_GUARD_NORMAL": "この産業のトラム線路をすべて非電化に変更"
+	},
+	"de": {
+		"OCT_SECTION": "Tramzufahrt",
+		"OCT_OK": "OK",
+		"OCT_MODE_NONE": "Keine",
+		"OCT_MODE_NORMAL": "Nicht elektrifiziert",
+		"OCT_MODE_ELECTRIC": "Elektrifiziert",
+		"OCT_DONE_BUILT": "Tramgleise verlegt.",
+		"OCT_DONE_ELECTRIFIED": "Tramgleise elektrifiziert.",
+		"OCT_DONE_UNELECTRIFIED": "Oberleitung entfernt.",
+		"OCT_DONE_REMOVED": "Tramgleise entfernt.",
+		"OCT_REFUSED_BUILD": "Tramgleise können nicht verlegt oder geändert werden. %s",
+		"OCT_REFUSED_REMOVE": "Tramgleise konnten nicht entfernt werden. %s",
+		"OCT_GUARD_ELECTRIC": "Alle Tramgleise dieser Industrie elektrifizieren",
+		"OCT_GUARD_NORMAL": "Alle Oberleitungen dieser Industrie entfernen"
+	}
+}

@@ -1,0 +1,24 @@
+function data()
+return {
+	boundingInfo = {
+		bbMax = { 0.0125, 0.5, 0.0125 },
+		bbMin = { -0.0125, -0.5, -0.0125 },
+	},
+	collider = { params = {}, type = "NONE" },
+	lods = {
+		{
+			node = {
+				children = {
+					{ materials = { "::/infrastructure/street/shared/mat/tram_cable.mtl" }, mesh = "hummer_one_click_tram::/hummer_one_click_tram/models/wire.msh", name = "tram_cable", transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 } },
+				},
+				name = "RootNode",
+				transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },
+			},
+			visibleFrom = 0,
+			visibleTo = 1000,
+		},
+	},
+	metadata = {},
+	version = 2,
+}
+end

@@ -1,0 +1,14 @@
+{
+	"modId": "hummer_one_click_tram",
+	"runScript": { "fileName": "hummer_one_click_tram::/mod.script@runFn" },
+	"preRunScript": { "fileName": "" },
+	"postRunScript": { "fileName": "" },
+	"cosmetic": false,
+	"visible": true,
+	"options": null,
+	"dependencies": null,
+	"incompatibilities": null,
+	"severityAdd": "None",
+	"severityRemove": "Warning",
+	"revision": 100
+}
