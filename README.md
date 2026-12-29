@@ -2,6 +2,8 @@
 
 [日本語は下にあります](#日本語)
 
+Download: <https://mod.io/g/transportfever3/m/one-click-tram-tracks-for-industries>
+
 In the base game, only road vehicles can use the loading bays inside an industry. This mod lays tram tracks on the roads inside, all at once, so freight trams can drive in and load and unload there.
 
 **How to use**
@@ -25,6 +27,8 @@ In the base game, only road vehicles can use the loading bays inside an industry
 ohrkeks, whose mod Industry Tram Access inspired this one.
 
 ## 日本語
+
+ダウンロード: <https://mod.io/g/transportfever3/m/one-click-tram-tracks-for-industries>
 
 バニラでは、産業の構内の乗り場を使えるのは、バスとトラックだけです。この MOD は、構内の道にトラム線路をまとめて敷設します。貨物トラムが構内まで入り、荷を積み降ろしできるようになります。
 
