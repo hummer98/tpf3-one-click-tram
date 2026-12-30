@@ -44,18 +44,18 @@ push か `gh` が失敗したときは、原因を直してから、HEAD がタ�
 
 ## 概要の長さ（版を切る前に見る）
 
-概要（`_metadata/modinfo.json` の summary）は 250 **バイト**以内にしてコミットしておく。ゲームから概要も上げると、超えた分が切れる。`tools/package.py` とテストは 250 文字で数えるので、バイトの超過では止まらない。0.1.0 の概要は 255 バイトなので、次の版の前に縮める。
+概要（`_metadata/modinfo.json` の summary）は 250 **バイト**以内にしてコミットしておく。ゲームから概要も上げると、超えた分が切れる。超えていると、`tools/package.py`（`tools/release.py` も同じ確認を通る）とテストが止まる。日本語は 1 文字が 3 バイト。変えたら、`docs/modio_description.md` の Summary も同じ文にする。
 
 ## 更新
 
-1. `python3 tools/release.py patch`（または minor / major / X.Y.Z）。作者の環境変数は「最初の公開」の 2 と同じ。
+1. 概要を変えたなら、上の「概要の長さ」を見る。`python3 tools/release.py patch`（または minor / major / X.Y.Z）。作者の環境変数は「最初の公開」の 2 と同じ。
 2. ゲームを止めて `local/mods/` へ取り込み、`python3 tools/stage.py`（`--first-upload` は付けない）。revision がアップロード済みより大きくないと止まる。
 3. ゲームの MOD hub で Revalidate と Update。変更の欄にはその版の節を写す。
 
 ## mod.io の MOD ID の控え
 
 - MOD ID: 6635513（<https://mod.io/g/transportfever3/m/one-click-tram-tracks-for-industries>）
-- ゲームは、これをステージングのコピーの `_metadata/mod.io_fileid.txt` に書く。`stage.py` が置き直しのたびに引き継ぐ。リポジトリには入れない（zip に入ってしまうため）。無いままアップロードすると 2 つ目のページができるので、消えたときは、前に上げたステージングのコピーをフォルダごと戻す。それも無ければ、前の版の `mod.json` と、上の番号を書いた `_metadata/mod.io_fileid.txt` を置く（`stage.py` は前の版の revision も読むので、番号のファイルだけでは止まる）。
+- ゲームは、これをステージングのコピーの `_metadata/mod.io_fileid.txt` に書く。`stage.py` が置き直しのたびに引き継ぐ。リポジトリには入れない（zip に入ってしまうため）。無いままアップロードすると 2 つ目のページができるので、消えたときは、前に上げたステージングのコピーをフォルダごと戻す。それも無ければ、前の版の `mod.json` と、上の番号を書いた `_metadata/mod.io_fileid.txt` を置く（`stage.py` は前の版の revision も読むので、番号のファイルだけでは止まる）。`staging_area` に置くフォルダの名前は `hummer_one_click_tram_1` にする。
 
 ## 文書だけを GitHub に出す（版を上げない）
 

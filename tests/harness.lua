@@ -1,6 +1,9 @@
 -- ゲームの代わり: ug_require・debugPrint と、テストの数え上げ。
 local H = {root = "..", logs = {}, fakes = {}, passed = 0, failed = 0, skipped = 0}
 
+-- strings.json にある言語の全部。言語を増やすときは、ここだけを直す。
+H.LANGUAGES = {"en", "ja", "de", "es", "fr", "it", "ko", "nl", "pl", "pt_BR", "ru", "zh_CN", "zh_TW"}
+
 local OWN = "hummer_one_click_tram::/"
 local loaded = {}
 H.MISSING = {}

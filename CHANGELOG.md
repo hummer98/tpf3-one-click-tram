@@ -7,6 +7,13 @@ mod's `revision` in `mod.json` is MAJOR * 10000 + MINOR * 100 + PATCH.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-30
+
+### Added
+- Texts in the game in ten more languages: Spanish, French, Italian, Korean,
+  Dutch, Polish, Brazilian Portuguese, Russian, Simplified Chinese and
+  Traditional Chinese.
+
 ## [0.1.0] - 2026-12-30
 
 First version.

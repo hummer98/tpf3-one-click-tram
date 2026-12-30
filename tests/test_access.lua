@@ -137,6 +137,32 @@ test("A3 title_and_tooltip_texts", function()
 	end
 end)
 
+-- 全部の言語で、どの文も訳があり、理由が入り、置き換えの記号や鍵の名前が残らない。
+for _, language in ipairs(H.LANGUAGES) do
+	test("A3 every_text_is_translated_" .. language, function()
+		local function translate(key) return (strings[language] or {})[key] or key end
+		local function check(text, english, note)
+			yes(type(text) == "string" and text:find("%S"), note .. " が空")
+			yes(not text:find("%s", 1, true) and not text:find("OCT_", 1, true), note .. " に記号か鍵が残る: " .. text)
+			-- 訳が無いときも英語が出るので、英語と同じ文は訳し忘れとみなす。
+			if language ~= "en" then yes(text ~= english, note .. " が英語のまま: " .. text) end
+		end
+		for _, row in ipairs(TEXTS) do
+			local note = language .. " " .. row[1] .. " " .. row[2]
+			local text = dialog.text(row[1], row[2], {REASON}, translate)
+			check(text, row.en, note)
+			if row[1] == "rejected" or row[1] == "failed" then
+				yes(text:sub(-#REASON) == REASON and #text > #REASON, note .. " の終わりに理由が無い: " .. text)
+			end
+		end
+		for _, key in ipairs({"OCT_SECTION", "OCT_GUARD_ELECTRIC", "OCT_GUARD_NORMAL", "OCT_MODE_NONE", "OCT_MODE_NORMAL", "OCT_MODE_ELECTRIC"}) do
+			check(dialog.say(key, translate), dialog.ENGLISH[key], language .. " " .. key)
+		end
+		-- OK は、英語と同じで正しい言語が多い。
+		yes((strings[language] or {}).OCT_OK, language .. " OCT_OK が無い")
+	end)
+end
+
 test("A3 dialog_text_without_a_translation", function()
 	same(dialog.text("built", "normal", nil, nil), "Tram tracks built.")
 	same(dialog.text("failed", "normal", nil, function() error("x") end), "Tram tracks cannot be built or changed.")

@@ -2,7 +2,7 @@
 
 The text of the mod.io web page, the same as in README.md and _metadata/modinfo.json.
 
-**Summary:** Lay tram tracks inside an industry with one click in its window, so freight trams can load and unload there. / 産業ウィンドウの 1 クリックで、構内にトラム線路を敷設。貨物トラムが構内で荷を積み降ろしできます。
+**Summary:** Lay tram tracks inside an industry with one click in its window, so freight trams can load and unload there. / 産業ウィンドウの 1 クリックで、構内にトラム線路を敷設。貨物トラムが構内で積み降ろしできます。
 
 ## English
 

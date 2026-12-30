@@ -150,11 +150,19 @@ class PackageTest(unittest.TestCase):
         self.assertGreater(len(name.encode("utf-8")), 50)
         package.check_modinfo(self.modinfo(name=name))
 
-    def test_modinfo_summary_of_250_characters_passes_251_fails(self):
+    def test_modinfo_summary_of_250_bytes_passes_251_fails(self):
         package.check_modinfo(self.modinfo(summary="a" * 250))
         with self.assertRaisesRegex(package.PreflightError,
-                                    r"summary is 251 characters.*at most 250"):
+                                    r"summary is 251 bytes.*at most 250"):
             package.check_modinfo(self.modinfo(summary="a" * 251))
+
+    def test_modinfo_summary_counts_bytes_not_characters(self):
+        fits = "線" * 83 + "a"  # 84 characters, 250 bytes
+        self.assertEqual(len(fits.encode("utf-8")), 250)
+        package.check_modinfo(self.modinfo(summary=fits))
+        with self.assertRaisesRegex(package.PreflightError,
+                                    r"summary is 251 bytes.*at most 250"):
+            package.check_modinfo(self.modinfo(summary=fits + "a"))
 
     def test_modinfo_name_and_summary_must_be_non_empty_strings(self):
         for fields in ({"name": None}, {"name": 5}, {"name": ""},

@@ -11,7 +11,7 @@ local resultDialog = ug_require(P .. "result_dialog.lua")
 local M = {}
 
 -- mod.json の revision と同じ。読む口が、どの版の記録かを見分ける。
-M.VERSION = 100
+M.VERSION = 101
 
 local waiting, drawn, lastResult, complained = {}, {}, nil, {}
 

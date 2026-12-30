@@ -52,23 +52,25 @@ class PreflightError(Exception):
 
 
 # mod.io refuses an upload whose name is longer than 50 characters (code
-# 13009, seen in the in-game uploader on 2026-11-22); 250 for the summary is
-# mod.io's long-standing limit. Counted in characters, not bytes.
-MODINFO_LIMITS = (("name", 50), ("summary", 250))
+# 13009, seen in the in-game uploader on 2026-11-22); that one is
+# counted in characters. The summary is counted in UTF-8 bytes, because the
+# in-game uploader cuts it at 250 bytes.
+MODINFO_LIMITS = (("name", 50, "characters"), ("summary", 250, "bytes"))
 
 
 def check_modinfo(info):
     """Raises PreflightError when _metadata/modinfo.json would be refused by
-    mod.io, so the upload does not fail after the build."""
-    for field, limit in MODINFO_LIMITS:
+    mod.io or cut by the uploader, so that does not show only after the build."""
+    for field, limit, unit in MODINFO_LIMITS:
         value = info.get(field) if isinstance(info, dict) else None
         if not isinstance(value, str) or not value:
             raise PreflightError("_metadata/modinfo.json: %s must be a "
                                  "non-empty string" % field)
-        if len(value) > limit:
-            raise PreflightError("_metadata/modinfo.json: %s is %d "
-                                 "characters, mod.io allows at most %d"
-                                 % (field, len(value), limit))
+        size = len(value.encode("utf-8") if unit == "bytes" else value)
+        if size > limit:
+            raise PreflightError("_metadata/modinfo.json: %s is %d %s, "
+                                 "the upload allows at most %d"
+                                 % (field, size, unit, limit))
 
 
 def run(cmd, root):

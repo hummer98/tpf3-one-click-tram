@@ -3,7 +3,6 @@ local H = require("harness")
 local json = require("json")
 
 local TITLE = "One-Click Tram Tracks for Industries"
-local LANGUAGES = {"en", "ja", "de"}
 
 local function isBinary(name) return name:match("%.blob$") ~= nil or name:match("%.png$") ~= nil end
 -- docs は、元の MOD の名前と置き場を書く記録なので、名前の点検から外す。
@@ -22,7 +21,6 @@ local function code()
 	end
 	return out
 end
-local function characters(text) return select(2, text:gsub("[^\128-\191]", "")) end
 
 -- 見つけた禁止語の一覧。自分自身が当たらないよう、禁止語は分けて組む。
 local SHORT = "i" .. "ta"
@@ -38,7 +36,9 @@ end
 H.test("A10 strings_have_all_languages", function()
 	local strings = json.decode(H.readFile("strings.json"))
 	local english = H.use("result_dialog").ENGLISH
-	for _, language in ipairs(LANGUAGES) do
+	local known = {}
+	for _, language in ipairs(H.LANGUAGES) do
+		known[language] = true
 		local texts = strings[language]
 		H.yes(texts, language .. " が無い")
 		for key, fallback in pairs(english) do
@@ -48,9 +48,7 @@ H.test("A10 strings_have_all_languages", function()
 		end
 		for key in pairs(texts) do H.yes(english[key], language .. " に余りの " .. key) end
 	end
-	for language in pairs(strings) do
-		H.yes(language == "en" or language == "ja" or language == "de", "知らない言語 " .. language)
-	end
+	for language in pairs(strings) do H.yes(known[language], "知らない言語 " .. language) end
 	H.same(strings.en, english, "コードの英語と strings.json")
 end)
 
@@ -140,7 +138,8 @@ H.test("7 texts_match_the_draft_rules", function()
 	local readme = H.readFile("README.md")
 	H.same(info.name, TITLE)
 	H.yes(#info.name <= 50, "題が 50 文字を超える")
-	H.yes(characters(info.summary) <= 250, "概要が 250 文字を超える")
+	-- ゲームからのアップロードは、250 バイトで切る（文字数ではない）。
+	H.yes(#info.summary <= 250, "概要が 250 バイトを超える")
 	H.yes(readme:find("# " .. TITLE, 1, true) == 1, "README の題")
 	local english, japanese = info.description:match("^%[English%]\n(.-)\n\n%[日本語%]\n(.-)\n$")
 	H.yes(english and japanese, "説明文の英・日")
